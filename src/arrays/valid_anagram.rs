@@ -40,8 +40,9 @@ pub fn valid_anagram_fast(s: &str, t: &str) -> bool {
         counts[(c - b'a') as usize] += 1;
     }
     for c in t.bytes() {
-        let c_count = counts[(c - b'a') as usize] - 1;
-        if c_count < 0 {
+        let c_count = &mut counts[(c - b'a') as usize];
+        *c_count -= 1;
+        if *c_count < 0 {
             return false;
         }
     }
@@ -63,6 +64,7 @@ mod tests {
         assert!(!valid_anagram("jar", "jam"));
         assert!(valid_anagram("x", "x"));
         assert!(!valid_anagram("ab", "a"));
+        assert!(!valid_anagram("aab", "abb"));
     }
 
     #[test]
@@ -71,6 +73,7 @@ mod tests {
         assert!(!valid_anagram_fast("jar", "jam"));
         assert!(valid_anagram_fast("x", "x"));
         assert!(!valid_anagram_fast("ab", "a"));
+        assert!(!valid_anagram_fast("aab", "abb"));
     }
 }
 // Example 1:
